@@ -1,0 +1,50 @@
+{
+  "name": "a-skill",
+  "version": "0.1.0",
+  "description": "Agent 技能（Agent Skills）的规范校验与打包工具：检查 SKILL.md frontmatter 规范，生成符合技能市场上架要求的扁平 zip。",
+  "type": "module",
+  "bin": {
+    "a-skill": "dist/bin.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check:types": "tsc --noEmit",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run lint && npm run build && npm test"
+  },
+  "keywords": ["agent-skills", "claude-skills", "skill", "lint", "pack", "cli", "frontmatter"],
+  "license": "MIT",
+  "author": "lin123-so",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lin123-so/a_skill.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lin123-so/a_skill/issues"
+  },
+  "dependencies": {
+    "fflate": "^0.8.2",
+    "yaml": "^2.6.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
